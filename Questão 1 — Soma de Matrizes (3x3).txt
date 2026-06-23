@@ -1,0 +1,47 @@
+#include <stdio.h>
+
+int main() {
+    int M[4][4];
+    int i, j;
+    int maior, linhaMaior, colunaMaior;
+
+    // Leitura da matriz
+    printf("Digite os elementos da matriz 4x4:\n");
+    for(i = 0; i < 4; i++) {
+        for(j = 0; j < 4; j++) {
+            printf("M[%d][%d]: ", i, j);
+            scanf("%d", &M[i][j]);
+        }
+    }
+
+    // Inicializa o maior valor
+    maior = M[0][0];
+    linhaMaior = 0;
+    colunaMaior = 0;
+
+    // Busca do maior valor
+    for(i = 0; i < 4; i++) {
+        for(j = 0; j < 4; j++) {
+            if(M[i][j] > maior) {
+                maior = M[i][j];
+                linhaMaior = i;
+                colunaMaior = j;
+            }
+        }
+    }
+
+    // Exibição da matriz
+    printf("\nMatriz informada:\n");
+    for(i = 0; i < 4; i++) {
+        for(j = 0; j < 4; j++) {
+            printf("%d ", M[i][j]);
+        }
+        printf("\n");
+    }
+
+    // Resultado
+    printf("\nMaior valor: %d\n", maior);
+    printf("Posicao: linha %d, coluna %d\n", linhaMaior, colunaMaior);
+
+    return 0;
+}
